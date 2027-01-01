@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipwatcher: see if your change works</title>
-<meta name="description" content="Shipwatcher shows your GitHub Actions runs in the Mac menu bar and a full window, so you quickly see what passed and what failed. Free tier, pay once to unlock more.">
+<meta name="description" content="Shipwatcher shows your GitHub Actions runs and GitLab pipelines in the Mac menu bar, so you quickly see what passed and what failed. Free tier, pay once to unlock more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shipwatcher.app/">
 <meta property="og:title" content="Shipwatcher: see if your change works">
-<meta property="og:description" content="Shipwatcher shows your GitHub Actions runs in the Mac menu bar and a full window, so you quickly see what passed and what failed. Free tier, pay once to unlock more.">
+<meta property="og:description" content="Shipwatcher shows your GitHub Actions runs and GitLab pipelines in the Mac menu bar, so you quickly see what passed and what failed. Free tier, pay once to unlock more.">
 <meta property="og:image" content="https://shipwatcher.app/images/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="See if your change works. Shipwatcher’s list of runs in the Mac menu bar, all passed.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shipwatcher: see if your change works">
-<meta name="twitter:description" content="Shipwatcher shows your GitHub Actions runs in the Mac menu bar and a full window, so you quickly see what passed and what failed. Free tier, pay once to unlock more.">
+<meta name="twitter:description" content="Shipwatcher shows your GitHub Actions runs and GitLab pipelines in the Mac menu bar, so you quickly see what passed and what failed. Free tier, pay once to unlock more.">
 <meta name="twitter:image" content="https://shipwatcher.app/images/share.png">
 <meta name="theme-color" content="#111214">
 <link rel="canonical" href="https://shipwatcher.app/">
@@ -50,13 +50,13 @@
 <div class="wrap story">
   <div class="intro">
     <h1>See if your change works</h1>
-    <p class="lead">Visibility is a good DevOps principle. Shipwatcher shows your GitHub Actions runs in the Mac menu bar, so you quickly see what passed and what failed.</p>
+    <p class="lead">Visibility is a good DevOps principle. Shipwatcher shows your GitHub and GitLab runs in the Mac menu bar, so you quickly see what passed and what failed.</p>
     <div class="actions">
       <!-- Off until the release: see "Links that are off" in README.md. -->
       <a class="cta get-mac" role="link" aria-disabled="true">Download for Mac</a><a class="cta away" href="/buy/">See pricing</a>
       <a class="quiet-link" href="/buy/">Pay once from $5 launch price</a>
     </div>
-    <p class="note">Early release · Free trial, then free for 5 repos · Apple silicon, macOS 14+. <a href="/help/#install">How to install</a></p>
+    <p class="note">Early release · Free trial, then free for 5 GitHub.com repos · Apple silicon, macOS 14+. <a href="/help/#install">How to install</a></p>
   </div>
 
   <!-- The corner of a Mac's screen: the finished run list hangs from its icon. scroll.js plays the way to it. -->
@@ -87,24 +87,24 @@
   <section class="what">
     <h2>What it does today</h2>
     <dl>
-      <div><dt>GitHub Actions runs</dt><dd>In the Mac menu bar: running, queued, passed and failed</dd></div>
+      <div><dt>Runs and pipelines</dt><dd>From GitHub Actions and GitLab: running, queued, passed and failed</dd></div>
       <div><dt>All your projects</dt><dd>One list for the repos you pick, from one account or several</dd></div>
-      <div><dt>A window for the details</dt><dd>Sort and search your runs, see their jobs, and open them on GitHub</dd></div>
-      <div><dt>Your token</dt><dd>Kept in your Mac’s Keychain. It only has to read runs and deployments, not your code</dd></div>
+      <div><dt>A window for the details</dt><dd>Sort and search runs, see jobs, and open them on GitHub or GitLab</dd></div>
+      <div><dt>Your token</dt><dd>Kept in your Mac’s Keychain. Read-only, never used to read code</dd></div>
     </dl>
   </section>
 </div>
 
 <section class="wrap band" id="trust">
   <span class="eyebrow">01 / Local-first architecture</span>
-  <h2>Direct to GitHub. Nothing in between.</h2>
-  <p class="band-lead">Shipwatcher runs locally on your Mac with no relay server, no analytics SDK, and no read access to your source code.</p>
+  <h2>Direct to your Git host. Nothing in between.</h2>
+  <p class="band-lead">Shipwatcher runs locally on your Mac with no relay server and no analytics SDK, and it never reads your source code.</p>
 
   <div class="arch-split">
     <div class="schematic">
       <div class="schematic-head">
         <span>Network path</span>
-        <strong>2 outbound hosts max</strong>
+        <strong>Only the hosts you add, and Polar</strong>
       </div>
       <div class="flow-nodes">
         <div class="flow-node flow-node-local">
@@ -112,11 +112,11 @@
           <em class="flow-tag">local</em>
           <span>Tokens and licence keys stay in macOS Keychain. Never synced to a Shipwatcher server.</span>
         </div>
-        <div class="flow-link">HTTPS direct · Actions &amp; Deployments (read-only)</div>
+        <div class="flow-link">HTTPS direct · read-only</div>
         <div class="flow-node">
-          <strong>api.github.com</strong>
+          <strong>Your Git hosts</strong>
           <em class="flow-tag">runs</em>
-          <span>Fetches workflow runs, jobs, and deployment states for the repos you pick.</span>
+          <span>GitHub, GitLab or your own server. Fetches runs, jobs, and deployment states for the repos you pick.</span>
         </div>
         <div class="flow-link">HTTPS only when activating or re-checking a paid key</div>
         <div class="flow-node">
@@ -127,7 +127,7 @@
       </div>
       <div class="schematic-foot">
         <span>0 relay servers</span>
-        <span>0 source-code access</span>
+        <span>0 source code read</span>
         <span>0 telemetry</span>
         <span>0 cookies</span>
       </div>
@@ -137,7 +137,7 @@
       <div class="ledger-row">
         <span class="ledger-idx">01</span>
         <h3>Read-only by design</h3>
-        <p>Shipwatcher only asks GitHub for read access to <code>Actions</code> and <code>Deployments</code> — never your repository contents, and never write permissions.</p>
+        <p>On GitHub, Shipwatcher only asks for read access to <code>Actions</code> and <code>Deployments</code>, never your repository contents. On GitLab it uses a read-only token. Never write permissions.</p>
       </div>
       <div class="ledger-row">
         <span class="ledger-idx">02</span>
@@ -165,7 +165,7 @@
   <h2>Free tier, or pay once</h2>
   <p class="band-lead">Every download starts with a 14-day full trial. Keep the Free tier forever, or buy once to unlock everything without a subscription.</p>
 
-  <p class="trial-line"><strong>No card, no lockout.</strong> After 14 days, Shipwatcher falls back to the Free tier automatically unless you enter a licence key.</p>
+  <p class="trial-line"><strong>No card needed.</strong> After 14 days, Shipwatcher falls back to the Free tier for GitHub.com unless you enter a licence key.</p>
 
   <div class="pricing-split">
     <div class="tier-free">
@@ -205,11 +205,12 @@
           <span>Launch price. Regular price $29 after launch.</span>
         </div>
       </div>
-      <p>Same features on both options. Early buyers keep their key — no automatic renewal.</p>
+      <p>Same features on both options. Every full licence includes all future updates, forever. No automatic renewal.</p>
       <ul class="tier-list">
         <li>Several accounts and unlimited repositories</li>
         <li>Faster status checks and full run history with search</li>
-        <li>GitLab, self-hosted servers, job logs, environments, releases, and PR view when released</li>
+        <li>GitHub, GitLab and self-hosted servers</li>
+        <li>Job logs, environments, releases, and PR view when released</li>
         <li>Transferable between Macs anytime in Settings or Polar</li>
       </ul>
       <a class="cta" role="link" aria-disabled="true">Buy a licence</a>
@@ -249,7 +250,7 @@
         <tr>
           <th scope="row">Services</th>
           <td data-label="Free">GitHub.com</td>
-          <td data-label="Full version"><strong>GitHub.com today</strong>; GitLab and self-hosted servers when released</td>
+          <td data-label="Full version"><strong>GitHub.com, GitLab and self-hosted servers</strong></td>
         </tr>
         <tr>
           <th scope="row">Check frequency</th>
@@ -269,19 +270,19 @@
         <tr>
           <th scope="row">Upcoming features</th>
           <td data-label="Free">—</td>
-          <td data-label="Full version"><strong>Job logs, environments, releases, Pull Requests view, and re-run</strong> when released</td>
+          <td data-label="Full version"><strong>Job logs, environments, releases, and Pull Requests view</strong> when released</td>
         </tr>
         <tr>
           <th scope="row">Subscription</th>
           <td data-label="Free">None</td>
-          <td data-label="Full version"><strong>None — pay once</strong> (an optional yearly plan may be added later, never forced on one-time keys)</td>
+          <td data-label="Full version"><strong>None, pay once</strong></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <p class="trust-strip">Prices in USD, plus local VAT/sales tax where applicable, calculated at checkout by <strong>Polar</strong> (Merchant of Record). Company VAT invoices included · 14-day refund policy · 30-day offline grace · Move your key between Macs anytime. <a href="/terms/">Read terms &amp; privacy</a></p>
-  <p class="later">Planned, not in this version: Windows app, GitLab and self-hosted servers, job logs, environments, releases, and the Pull Requests view.</p>
+  <p class="later">Planned, not in this version: a Windows app, more Git providers, job logs, environments, releases, and the Pull Requests view.</p>
 </section>
 
 <section class="wrap band" id="faq">
@@ -290,15 +291,15 @@
   <div class="faq">
     <details>
       <summary>Does Shipwatcher ever read my source code or send data to your servers?</summary>
-      <p>No. Shipwatcher only needs read-only access to GitHub Actions and Deployments, never your repository contents. Your tokens stay in macOS Keychain and your Mac connects directly to <code>api.github.com</code>. Only licence activation and daily key checks contact <code>api.polar.sh</code>.</p>
+      <p>No. Shipwatcher never reads your source code. On GitHub it only needs read-only access to Actions and Deployments, not your repository contents. On GitLab it uses a read-only token. Your tokens stay in macOS Keychain and your Mac connects directly to your Git host. Only licence activation and daily key checks contact <code>api.polar.sh</code>.</p>
     </details>
     <details>
       <summary>What happens when the 14-day trial ends?</summary>
-      <p>You are never locked out of basic monitoring. Shipwatcher drops smoothly to the Free tier (1 GitHub.com account, up to 5 repositories, 1-minute checks, latest runs), or you can enter a one-time licence key in Settings to unlock everything immediately without restarting.</p>
+      <p>Basic monitoring on GitHub.com stays free. Shipwatcher drops smoothly to the Free tier (1 GitHub.com account, up to 5 repositories, 1-minute checks, latest runs). GitLab and self-hosted servers need the full version. You can enter a one-time licence key in Settings to unlock everything immediately without restarting.</p>
     </details>
     <details>
       <summary>Why is the launch price lower, and will I be billed again?</summary>
-      <p>Shipwatcher is in early release while GitLab, logs, and Windows are still being built. Early supporters can buy a one-time key at the $5 (1 device) or $10 (5 devices) launch price instead of the $19 / $29 regular price that follows. It is a single payment with no recurring charge.</p>
+      <p>Shipwatcher is in early release while job logs, the Windows app and more are still being built. Early supporters can buy a one-time key at the $5 (1 device) or $10 (5 devices) launch price instead of the $19 / $29 regular price that follows. It is a single payment with no recurring charge.</p>
     </details>
     <details>
       <summary>How do I move my licence to a new Mac?</summary>
@@ -321,7 +322,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <a class="brand" href="/"><svg class="crane" aria-hidden="true"><use href="#icon-crane"/></svg>Shipwatcher</a>
-        <span>Native GitHub Actions monitor for macOS</span>
+        <span>GitHub, GitLab and more in your Mac menu bar</span>
       </div>
       <nav aria-label="Footer">
         <ul class="foot-links">
@@ -336,7 +337,7 @@
       </nav>
     </div>
     <div class="foot-bottom">
-      <p>Built by AndiCoding · Not affiliated with GitHub, Inc. or Apple Inc.</p>
+      <p>Built by AndiCoding · Not affiliated with GitHub, Inc., GitLab Inc. or Apple Inc.</p>
       <p>This site uses no cookies and no tracking.</p>
     </div>
   </div>

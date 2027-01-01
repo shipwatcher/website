@@ -204,7 +204,7 @@ test('has one heading, landmarks, the features, pricing and a described picture'
   await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByRole('contentinfo')).toHaveCount(1);
   await expect(page.locator('.what h2')).toHaveText('What it does today');
-  await expect(page.locator('.what dt')).toHaveText(['GitHub Actions runs', 'All your projects', 'A window for the details', 'Your token']);
+  await expect(page.locator('.what dt')).toHaveText(['Runs and pipelines', 'All your projects', 'A window for the details', 'Your token']);
   await expect(page.locator('#pricing h2')).toHaveText('Free tier, or pay once');
   await expect(page.getByRole('img', { name: /Shipwatcher in the Mac menu bar/ })).toHaveCount(1);
 });
@@ -226,7 +226,7 @@ test('shows where the keyboard is, on targets at least 24px high', async ({ page
 
 test('has the metadata for search and shared links', async ({ page }) => {
   const title = 'Shipwatcher: see if your change works';
-  const description = 'Shipwatcher shows your GitHub Actions runs in the Mac menu bar and a full window, so you quickly see what passed and what failed. Free tier, pay once to unlock more.';
+  const description = 'Shipwatcher shows your GitHub Actions runs and GitLab pipelines in the Mac menu bar, so you quickly see what passed and what failed. Free tier, pay once to unlock more.';
   await open(page);
   await expect(page).toHaveTitle(title);
   const meta = (selector) => page.locator(`head meta${selector}`).getAttribute('content');
@@ -371,7 +371,22 @@ test('clean URLs without trailing slash resolve on the local test server', async
   }
 });
 
-// A link there could lead visitors to "not found". The texts may name GitHub.com and api.github.com; the font licence may link.
+test('the pages agree on updates, plans, providers and what the app reads', () => {
+  const pages = Object.fromEntries(HTML_FILES.map((file) => [file, read(file).toString()]));
+  for (const [file, text] of Object.entries(pages)) {
+    expect(text, file).not.toMatch(/\bre-?run|yearly|annual|early buyers|download repository/i);
+    // Said of GitHub only, these were not true for GitLab.
+    expect(text, file).not.toMatch(/api\.github\.com|GitHub tokens?\b|source-code access|read access to your source code/i);
+    expect(text, file).toContain('<span>GitHub, GitLab and more in your Mac menu bar</span>');
+    expect(text, file).toContain('Not affiliated with GitHub, Inc., GitLab Inc. or Apple Inc.');
+  }
+  expect(pages['index.html'].match(/all future updates/g)).toHaveLength(1);
+  expect(pages['buy/index.html'].match(/all future updates/gi)).toHaveLength(1);
+  expect(pages['terms/index.html']).toContain('Every full licence includes all future updates in perpetuity.');
+  expect(pages['help/index.html']).toContain('<code>read_api</code>');
+});
+
+// A link there could lead visitors to "not found". The texts may name GitHub.com; the font licence may link.
 test('nothing the site publishes links to GitHub', () => {
   const files = fs.readdirSync(PUBLIC, { recursive: true }).filter((file) => /\.(html|js|css|svg|json)$/i.test(file));
   expect(files).toEqual(expect.arrayContaining(HTML_FILES.map((file) => path.normalize(file))));

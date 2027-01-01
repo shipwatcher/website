@@ -85,7 +85,7 @@
         <p>Shipwatcher requires a Mac with <strong>Apple silicon</strong> (M1 or newer) and <strong>macOS 14 (Sonoma) or later</strong>.</p>
         <ul class="tier-list">
           <li>Open the downloaded <code>Shipwatcher.dmg</code> and drag <strong>Shipwatcher</strong> into your <strong>Applications</strong> folder.</li>
-          <li>Follow the short guided tour on first launch to connect GitHub.</li>
+          <li>Follow the short guided tour on first launch to connect your account.</li>
         </ul>
         <div class="well">
           <strong>Early release Gatekeeper note:</strong> until Apple Developer ID signing and notarization are in place, macOS may block the first launch. Open <kbd>System Settings</kbd> → <kbd>Privacy &amp; Security</kbd>, scroll to Security, and choose <strong>Open Anyway</strong>.
@@ -93,11 +93,12 @@
       </section>
 
       <section class="prose-section" id="troubleshooting">
-        <h2>GitHub permissions, Keychain &amp; offline use</h2>
+        <h2>Permissions, Keychain &amp; offline use</h2>
         <ul class="tier-list">
-          <li><strong>Read-only GitHub scopes:</strong> Shipwatcher only needs read access to <code>Actions</code> and <code>Deployments</code> (plus GitHub’s default <code>Metadata</code>). It never asks for write access or repository source code.</li>
-          <li><strong>Organization SAML SSO:</strong> if you use a personal access token with an organization that enforces SAML SSO, authorize the token for that organization in GitHub’s token settings so its runs appear.</li>
-          <li><strong>Keychain storage:</strong> GitHub tokens and your licence key stay in macOS Keychain. While early builds are unsigned, macOS may ask you to re-allow Keychain access after updating to a new version.</li>
+          <li><strong>Read-only GitHub scopes:</strong> on GitHub, Shipwatcher only needs read access to <code>Actions</code> and <code>Deployments</code> (plus GitHub’s default <code>Metadata</code>). It never asks for write access or repository source code.</li>
+          <li><strong>Read-only GitLab token:</strong> on GitLab, Shipwatcher uses a token with the <code>read_api</code> scope. That scope can read more than Shipwatcher uses, but Shipwatcher never reads your source code, and the token cannot change anything.</li>
+          <li><strong>Organization SAML SSO:</strong> if you use a GitHub personal access token with an organization that enforces SAML SSO, authorize the token for that organization in GitHub’s token settings so its runs appear.</li>
+          <li><strong>Keychain storage:</strong> access tokens and your licence key stay in macOS Keychain. While early builds are unsigned, macOS may ask you to re-allow Keychain access after updating to a new version.</li>
           <li><strong>30-day offline grace:</strong> an activated licence re-checks with Polar about once a day when online. If you are offline or Polar is unreachable, Shipwatcher keeps working for up to 30 days and re-validates automatically once back online.</li>
         </ul>
       </section>
@@ -105,7 +106,7 @@
       <section class="prose-section" id="contact">
         <h2>Contact support</h2>
         <p>Still stuck? Email <a href="mailto:support@shipwatcher.app">support@shipwatcher.app</a>. Shipwatcher is built and supported by one developer, and I aim to reply within 1–2 business days.</p>
-        <div class="well">Include your <strong>macOS version</strong>, <strong>Shipwatcher version</strong>, and (for billing or key questions) your <strong>checkout email address</strong>. Never email your GitHub token.</div>
+        <div class="well">Include your <strong>macOS version</strong>, <strong>Shipwatcher version</strong>, and (for billing or key questions) your <strong>checkout email address</strong>. Never email your access token.</div>
       </section>
     </div>
   </div>
@@ -116,7 +117,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <a class="brand" href="/"><svg class="crane" aria-hidden="true"><use href="#icon-crane"/></svg>Shipwatcher</a>
-        <span>Native GitHub Actions monitor for macOS</span>
+        <span>GitHub, GitLab and more in your Mac menu bar</span>
       </div>
       <nav aria-label="Footer">
         <ul class="foot-links">
@@ -131,7 +132,7 @@
       </nav>
     </div>
     <div class="foot-bottom">
-      <p>Built by AndiCoding · Not affiliated with GitHub, Inc. or Apple Inc.</p>
+      <p>Built by AndiCoding · Not affiliated with GitHub, Inc., GitLab Inc. or Apple Inc.</p>
       <p>This site uses no cookies and no tracking.</p>
     </div>
   </div>

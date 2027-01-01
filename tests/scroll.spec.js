@@ -260,7 +260,7 @@ for (const size of [DESKTOP, { width: 1920, height: 1200 }, { width: 1024, heigh
     expect(again.length * STEP, 'px of scrolling for the new run').toBeGreaterThanOrEqual(300);
 
     const lit = story.slice(story.findIndex((at) => at.bright));
-    expect([...new Set(lit.map((at) => at.bright))]).toEqual(['GitHub Actions runs', 'All your projects', 'A window for the details', 'Your token']);
+    expect([...new Set(lit.map((at) => at.bright))]).toEqual(['Runs and pipelines', 'All your projects', 'A window for the details', 'Your token']);
     expect(lit[0].y, 'the first text is bright before the failure').toBeLessThan(red[0].y);
     for (const at of lit) {
       expect(at.text.top, `the bright text is on screen at ${at.y}`).toBeGreaterThanOrEqual(side ? 0 : at.list.bottom);
@@ -519,7 +519,7 @@ test.describe('a phone turned on its side and back', () => {
   test('is at the text the visitor scrolled to in between', async ({ page }) => {
     await open(page, PHONE);
     const { failed } = await walk(page);
-    for (const text of ['Your token', 'GitHub Actions runs', 'A window for the details']) {
+    for (const text of ['Your token', 'Runs and pipelines', 'A window for the details']) {
       await go(page, failed.y);
       await turn(page, LANDSCAPE);
       await page.locator('.what dl > div', { hasText: text }).evaluate((part) => part.scrollIntoView({ block: 'center' }));
